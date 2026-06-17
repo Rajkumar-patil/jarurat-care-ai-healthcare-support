@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Request Submitted</title><link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="success-body">
+<div class="success-card">
+    <div class="check">✓</div>
+    <h1>Request Submitted Successfully</h1>
+    <p>Thank you, <strong th:text="${request.name}">User</strong>. Our team will contact you soon.</p>
+    <div class="chips">
+        <span class="chip" th:text="${request.role}">Role</span>
+        <span class="chip" th:text="${request.category}">Category</span>
+        <span class="chip" th:text="${request.urgency}">Urgency</span>
+    </div>
+    <div class="suggestion"><h3>Generated AI / Automation Suggestion</h3><p th:text="${request.aiSuggestion}"></p></div>
+    <div class="success-actions"><a href="/" class="btn primary">Submit Another</a><a href="/admin" class="btn secondary">View Admin Dashboard</a></div>
+</div>
+</body>
+</html>

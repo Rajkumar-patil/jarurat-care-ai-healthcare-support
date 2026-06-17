@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jarurat Care Support</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a href="/" class="brand"><span class="brand-icon">✚</span> Jarurat Care <span>AI Support</span></a>
+    <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#register">Register</a>
+        <a href="#ai">AI Bot</a>
+        <a href="/admin">Admin</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="floating one"></div>
+    <div class="floating two"></div>
+    <div class="hero-content">
+        <p class="badge">Mini Healthcare Support Web App • AI Enabled</p>
+        <h1>Smart Healthcare Support for Patients, Volunteers & NGOs</h1>
+        <p class="subtitle">A colorful Spring Boot web app that collects healthcare requests, registers volunteers, gives auto-response, and generates AI-style support routing for faster NGO action.</p>
+        <div class="hero-buttons">
+            <a href="#register" class="btn primary">Submit Support Request</a>
+            <a href="#ai" class="btn secondary">Try AI FAQ Bot</a>
+        </div>
+        <div class="stats">
+            <div><h2>500+</h2><p>Patients Supported</p></div>
+            <div><h2>120+</h2><p>Active Volunteers</p></div>
+            <div><h2>24/7</h2><p>AI Support Routing</p></div>
+        </div>
+    </div>
+    <div class="hero-card">
+        <div class="pulse"></div>
+        <h3>Live Care Dashboard</h3>
+        <p>Patient Requests</p><div class="progress"><span style="width: 86%"></span></div>
+        <p>Volunteer Matching</p><div class="progress"><span style="width: 72%"></span></div>
+        <p>AI Priority Routing</p><div class="progress"><span style="width: 94%"></span></div>
+        <div class="mini-alert">⚡ Emergency cases are marked for faster callback.</div>
+    </div>
+</section>
+
+<section id="features" class="features">
+    <div class="section-title">
+        <p>What this app does</p>
+        <h2>Built for Healthcare NGO Support</h2>
+    </div>
+    <div class="feature-grid">
+        <div class="feature-card pink"><span>🩺</span><h3>Patient Support</h3><p>Collect requests for cancer care, medicine help, appointments, blood support and emergency needs.</p></div>
+        <div class="feature-card green"><span>🤝</span><h3>Volunteer Registration</h3><p>Allow volunteers and donors to register and describe how they can support healthcare cases.</p></div>
+        <div class="feature-card yellow"><span>📩</span><h3>Auto Response</h3><p>After submission, the user instantly receives a thank-you message and next-step support guidance.</p></div>
+        <div class="feature-card blue"><span>🤖</span><h3>AI Suggestion</h3><p>Rule-based AI analyzes role, category, urgency and message to suggest the right NGO action.</p></div>
+    </div>
+</section>
+
+<section id="register" class="form-section">
+    <div class="form-info">
+        <p class="badge">Register Now</p>
+        <h2>Patient Support / Volunteer Form</h2>
+        <p>This form looks like a real healthcare NGO workflow. It collects category and urgency, stores the request in H2 database, and generates an AI-style recommendation for the support team.</p>
+        <div class="info-card"><b>AI Automation:</b> The app checks keywords like cancer, blood, medicine, emergency and volunteer to route the case faster.</div>
+    </div>
+    <form class="support-form" th:action="@{/submit}" th:object="${supportRequest}" method="post">
+        <div class="field"><label>Name</label><input type="text" th:field="*{name}" placeholder="Enter your name"><small th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></small></div>
+        <div class="field"><label>Email</label><input type="email" th:field="*{email}" placeholder="Enter email"><small th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small></div>
+        <div class="field"><label>Phone</label><input type="text" th:field="*{phone}" placeholder="10 digit mobile number"><small th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></small></div>
+        <div class="field"><label>I am a</label><select th:field="*{role}"><option value="">Select role</option><option value="Patient / Family Member">Patient / Family Member</option><option value="Volunteer">Volunteer</option><option value="Donor">Donor</option><option value="Caregiver">Caregiver</option></select><small th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></small></div>
+        <div class="field"><label>Support Needed</label><select th:field="*{category}"><option value="">Select support</option><option value="Cancer Care">Cancer Care</option><option value="Blood Support">Blood Support</option><option value="Medicine Help">Medicine Help</option><option value="Appointment Guidance">Appointment Guidance</option><option value="Volunteer Support">Volunteer Support</option><option value="General Support">General Support</option></select><small th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></small></div>
+        <div class="field"><label>Urgency Level</label><select th:field="*{urgency}"><option value="">Select urgency</option><option value="Low">Low</option><option value="Medium">Medium</option><option value="High">High</option><option value="Emergency">Emergency</option></select><small th:if="${#fields.hasErrors('urgency')}" th:errors="*{urgency}"></small></div>
+        <div class="field full"><label>Message</label><textarea th:field="*{message}" rows="5" placeholder="Example: Need blood support for patient / want to volunteer / cancer appointment guidance"></textarea><small th:if="${#fields.hasErrors('message')}" th:errors="*{message}"></small></div>
+        <button class="submit-btn" type="submit">Submit & Generate AI Suggestion</button>
+    </form>
+</section>
+
+<section id="ai" class="ai-section">
+    <div>
+        <p class="badge">AI / Automation Feature</p>
+        <h2>Interactive Healthcare FAQ Bot</h2>
+        <p>Ask about cancer, blood donation, medicine, appointments, emergency, or volunteering. This demo uses rule-based AI logic to instantly reply like an NGO support assistant.</p>
+    </div>
+    <div class="chatbot">
+        <div class="bot-header">🤖 Jarurat Care AI Assistant</div>
+        <div class="chat bot">Hi! Ask me about cancer support, blood help, medicine, appointment or volunteer work.</div>
+        <div class="chat-row">
+            <input id="chatInput" type="text" placeholder="Example: I need blood support urgently">
+            <button type="button" onclick="askBot()">Ask AI</button>
+        </div>
+        <div id="botReply" class="chat bot reply">Your AI reply will appear here.</div>
+    </div>
+</section>
+
+<footer>Made for Jarurat Care Internship Assignment • Spring Boot • Thymeleaf • H2 Database • AI Automation</footer>
+<script>
+function askBot() {
+    const q = document.getElementById('chatInput').value.toLowerCase();
+    let reply = 'Thank you. Our NGO support team will guide you soon and route your request to the correct coordinator.';
+    if (q.includes('cancer') || q.includes('chemo')) reply = 'AI Reply: We can connect you with cancer care mentors, appointment guidance, nutrition resources and emotional support volunteers.';
+    else if (q.includes('blood') || q.includes('donor')) reply = 'AI Reply: Your query is related to blood support. We will notify nearby donors and prioritize hospital coordination.';
+    else if (q.includes('medicine') || q.includes('tablet')) reply = 'AI Reply: We can route this to the medicine assistance team for availability and patient guidance.';
+    else if (q.includes('appointment') || q.includes('doctor')) reply = 'AI Reply: We can help with hospital or doctor appointment guidance and follow-up support.';
+    else if (q.includes('emergency') || q.includes('urgent')) reply = 'AI Reply: This looks urgent. Please contact local emergency services immediately, and our NGO team can arrange a fast callback.';
+    else if (q.includes('volunteer')) reply = 'AI Reply: You can register as a volunteer and help with patient calls, awareness campaigns, donation coordination and support tasks.';
+    document.getElementById('botReply').innerText = reply;
+}
+</script>
+</body>
+</html>

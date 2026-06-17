@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Dashboard</title><link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar"><a href="/" class="brand"><span class="brand-icon">✚</span> Admin <span>Dashboard</span></a><div class="nav-links"><a href="/">Home</a></div></nav>
+<section class="dashboard">
+    <div class="section-title"><p>Stored Requests</p><h2>Patient, Volunteer & Donor Entries</h2></div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Name</th><th>Role</th><th>Category</th><th>Urgency</th><th>Email</th><th>Phone</th><th>Message</th><th>AI Suggestion</th></tr></thead>
+            <tbody>
+            <tr th:each="r : ${requests}"><td th:text="${r.name}"></td><td th:text="${r.role}"></td><td th:text="${r.category}"></td><td th:text="${r.urgency}" th:class="'urgency-' + ${r.urgency}"></td><td th:text="${r.email}"></td><td th:text="${r.phone}"></td><td th:text="${r.message}"></td><td th:text="${r.aiSuggestion}"></td></tr>
+            <tr th:if="${#lists.isEmpty(requests)}"><td colspan="8">No requests yet.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>
